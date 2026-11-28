@@ -121,6 +121,8 @@ When started with `start.command`, these appear under the name "Electron".
 ## Remove
 
 Double-click `uninstall.command` and type YES. It quits the app, deletes the saved
-settings and keys, and deletes this folder. Nothing else is installed on your Mac.## License
+settings and keys, and deletes this folder. Nothing else is installed on your Mac.
+
+## License
 
 This project is licensed under the MIT License. You are free to use, copy, modify and share it, as long as you keep the original copyright notice. See the [LICENSE](LICENSE) file for full details.
