@@ -3,6 +3,36 @@
 A transparent AI window for macOS that you can see but that stays out of screen
 shares and recordings. Five modes: Text, Audio, Conversation, Screen, Screen + Audio.
 
+## Setup before you run it
+
+### 1. Add your API keys
+Open Settings in the overlay and paste your keys there.
+
+- **OpenAI key (required):** used for audio transcription, so the Audio, Conversation and Screen + Audio modes need it to work properly.
+- **Anthropic key (optional):** add it if you also want to use Claude models.
+
+Your keys are saved in the app's settings on your Mac, not inside this project folder, so they never get pushed to GitHub.
+
+### 2. Add your own profiles
+Personal profile files are not included in this repo. Create your own inside the `profiles` folder, one folder per persona, each with a `profile.md` file:
+
+```
+profiles/
+├── about-me.md
+├── Product Manager/
+│   └── profile.md
+├── Communication/
+│   └── profile.md
+└── Youtube/
+    └── profile.md
+```
+
+In each `profile.md`, describe how the AI should help you in that mode: your role, the tone you want, what to focus on, and what to fact-check.
+
+### 3. Add an about-me.md (recommended)
+Create `profiles/about-me.md` with some background about yourself: what you do, your projects, your skills and how you like answers written. The more context you give, the better and more personal the answers get.
+
+
 ## Start
 
 1. Double-click `start.command`. The first run installs Electron (1-2 minutes).
