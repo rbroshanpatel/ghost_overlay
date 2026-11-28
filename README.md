@@ -118,6 +118,15 @@ When started with `start.command`, these appear under the name "Electron".
 - Settings and API keys: `~/Library/Application Support/ghost-overlay/config.json`
   (readable only by your user account, stored as plain text).
 
+## Download and run
+
+1. Click the green **Code** button above, then **Download ZIP**, and unzip it. Or clone it:
+   `git clone https://github.com/rbroshanpatel/ghost_overlay.git`
+2. Install [Node.js](https://nodejs.org) if you don't have it.
+3. Open Terminal in the project folder and run `npm install`.
+4. Double-click `start.command` to launch the overlay.
+5. Add your API keys in Settings and set up your profiles (see below).
+
 ## Remove
 
 Double-click `uninstall.command` and type YES. It quits the app, deletes the saved
