@@ -92,8 +92,3 @@ When started with `start.command`, these appear under the name "Electron".
 
 Double-click `uninstall.command` and type YES. It quits the app, deletes the saved
 settings and keys, and deletes this folder. Nothing else is installed on your Mac.
-
-## Optional: build a real .app
-
-`npm run dist` creates `dist/mac-arm64/Ghost Overlay.app` that you can move to
-Applications. This step is optional and has not been tested on your machine.
