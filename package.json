@@ -1,0 +1,28 @@
+{
+  "name": "ghost-overlay",
+  "productName": "Ghost Overlay",
+  "version": "1.0.0",
+  "description": "Transparent AI overlay for macOS that stays out of screen shares and recordings",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "npx --yes electron-builder --mac dir"
+  },
+  "devDependencies": {
+    "electron": "^45.3.2"
+  },
+  "build": {
+    "appId": "local.ghost.overlay",
+    "productName": "Ghost Overlay",
+    "files": ["main.js", "preload.js", "renderer/**/*", "profiles/**/*", "package.json"],
+    "mac": {
+      "target": "dir",
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSMicrophoneUsageDescription": "Ghost Overlay listens to your microphone in the audio modes.",
+        "NSAudioCaptureUsageDescription": "Ghost Overlay can listen to system audio in conversation mode."
+      }
+    }
+  }
+}

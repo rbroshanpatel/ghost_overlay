@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:">
+  <title>Ghost</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="panel">
+    <header id="bar">
+      <span id="dot" title="Lights up when it hears speech"></span>
+      <span id="title">Ghost</span>
+      <span id="ct" hidden>click-through on (Ctrl+Opt+T)</span>
+      <span class="spacer"></span>
+      <select id="selModel" title="Which model answers (Ctrl+Opt+P cycles Auto / Claude / GPT)">
+        <option value="auto">Auto: Claude + GPT by task</option>
+        <optgroup label="One provider, model by task">
+          <option value="anthropic:auto">Claude, auto model</option>
+          <option value="openai:auto">GPT, auto model</option>
+        </optgroup>
+        <optgroup label="Always this model">
+          <option value="anthropic:claude-haiku-5-5">Claude Haiku 5.5 (fastest)</option>
+          <option value="anthropic:claude-sonnet-5-5">Claude Sonnet 5.5 (balanced)</option>
+          <option value="anthropic:claude-opus-5-5">Claude Opus 5.5 (strongest)</option>
+          <option value="openai:gpt-6-luna">GPT-6 Luna (fastest)</option>
+          <option value="openai:gpt-6.1-terra">GPT-6.1 Terra (balanced)</option>
+          <option value="openai:gpt-6.1-sol">GPT-6.1 Sol (strong)</option>
+          <option value="openai:gpt-6-astra">GPT-6 Astra (top tier, slowest)</option>
+        </optgroup>
+      </select>
+      <button id="btnClear" title="Clear the chat">Clear</button>
+      <button id="btnSettings" title="Keys and options">Settings</button>
+      <button id="btnHide" title="Hide (Ctrl+Opt+H)">Hide</button>
+      <button id="btnQuit" title="Quit (Ctrl+Opt+Q)">Quit</button>
+    </header>
+
+    <nav id="modes">
+      <button data-mode="text" class="on">Text</button>
+      <button data-mode="audio">Audio</button>
+      <button data-mode="convo">Conversation</button>
+      <button data-mode="screen">Screen</button>
+      <button data-mode="both">Screen + Audio</button>
+      <select id="selProfile" title="Profile: whose notes and persona the answers use"></select>
+    </nav>
+
+    <section id="settings" hidden>
+      <label>Use
+        <select id="sProvider">
+          <option value="auto">Auto (picks Claude or GPT by task)</option>
+          <option value="anthropic">Claude only (Anthropic key)</option>
+          <option value="openai">GPT only (OpenAI key)</option>
+        </select>
+      </label>
+      <label>Anthropic API key
+        <input id="sAnthropic" type="password" placeholder="sk-ant-..." autocomplete="off">
+      </label>
+      <p class="hint">The two model menus below apply when "Use" is set to Claude only or GPT only.</p>
+      <label>Claude model
+        <select id="sAModel">
+          <option value="auto">Auto (picks by task)</option>
+          <option value="claude-haiku-5-5">Haiku 5.5 (fastest)</option>
+          <option value="claude-sonnet-5-5">Sonnet 5.5 (balanced)</option>
+          <option value="claude-opus-5-5">Opus 5.5 (most capable)</option>
+        </select>
+      </label>
+      <label>OpenAI API key (also used for speech-to-text)
+        <input id="sOpenai" type="password" placeholder="sk-..." autocomplete="off">
+      </label>
+      <label>GPT model
+        <select id="sOModel">
+          <option value="auto">Auto (picks by task)</option>
+          <option value="gpt-6-luna">GPT-6 Luna (fastest)</option>
+          <option value="gpt-6.1-terra">GPT-6.1 Terra (balanced)</option>
+          <option value="gpt-6.1-sol">GPT-6.1 Sol (most capable)</option>
+          <option value="gpt-6-astra">GPT-6 Astra (top tier, slowest)</option>
+        </select>
+      </label>
+      <label>Groq speech key (optional, free)
+        <input id="sStt" type="password" placeholder="gsk_..." autocomplete="off">
+      </label>
+      <label>Transcribe speech with
+        <select id="sSttEngine">
+          <option value="auto">Auto (OpenAI if its key is set, else Groq)</option>
+          <option value="openai">OpenAI (most accurate, paid)</option>
+          <option value="groq">Groq Whisper (free)</option>
+        </select>
+      </label>
+      <label>Language you speak
+        <select id="sLang">
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="">Detect automatically</option>
+        </select>
+      </label>
+      <label>Words to get right (names, brands, jargon, comma separated)
+        <input id="sHints" type="text" placeholder="e.g. product names, acronyms" autocomplete="off">
+      </label>
+      <label class="row"><input id="sWeb" type="checkbox"> Web search for fact checks (Claude only, slower)</label>
+      <label class="row"><input id="sSys" type="checkbox"> Also listen to system audio in conversation modes (experimental)</label>
+      <label>Background opacity
+        <input id="sOpacity" type="range" min="0.3" max="1" step="0.05">
+      </label>
+      <div class="row">
+        <button id="btnSave" class="primary">Save</button>
+        <button id="btnScreenPerm">Open Screen Recording settings</button>
+      </div>
+      <p class="hint">
+        Hotkeys (Ctrl+Opt + key): H hide/show, S capture screen, A push-to-talk,
+        C start/stop listening, P switch Auto/Claude/GPT, T click-through, Q quit.
+      </p>
+    </section>
+
+    <main id="log"></main>
+    <div id="status"></div>
+
+    <footer>
+      <textarea id="input" rows="2" placeholder="Type a question, Enter to send"></textarea>
+      <div id="actions">
+        <button id="btnMic" hidden>Talk</button>
+        <button id="btnListen" hidden>Start listening</button>
+        <button id="btnShot" hidden>Capture screen</button>
+        <button id="btnSend" class="primary">Send</button>
+      </div>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
