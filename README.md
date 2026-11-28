@@ -3,6 +3,15 @@
 A transparent AI window for macOS that you can see but that stays out of screen
 shares and recordings. Five modes: Text, Audio, Conversation, Screen, Screen + Audio.
 
+## Download and run
+
+1. Click the green **Code** button above, then **Download ZIP**, and unzip it. Or clone it:
+   `git clone https://github.com/rbroshanpatel/ghost_overlay.git`
+2. Install [Node.js](https://nodejs.org) if you don't have it.
+3. Open Terminal in the project folder and run `npm install`.
+4. Double-click `start.command` to launch the overlay.
+5. Add your API keys in Settings and set up your profiles (see below).
+
 ## Setup before you run it
 
 ### 1. Add your API keys
@@ -28,6 +37,13 @@ profiles/
 ```
 
 In each `profile.md`, describe how the AI should help you in that mode: your role, the tone you want, what to focus on, and what to fact-check.
+
+## Profiles
+
+The Profile menu (right of the mode buttons) makes the overlay answer with your own notes
+and persona. `profiles/about-me.md` is shared by every profile; each folder in `profiles/`
+adds its own role, level and answer style. Edit them or drop more `.md` / `.txt` files in;
+see `profiles/README.md`.
 
 ### 3. Add an about-me.md (recommended)
 Create `profiles/about-me.md` with some background about yourself: what you do, your projects, your skills and how you like answers written. The more context you give, the better and more personal the answers get.
@@ -98,13 +114,6 @@ step by step, calculate, debug or code. The table is `AUTO_ROUTE` in `main.js`.
 **Claude only / GPT only** use that provider for everything, with the model menu in Settings
 (Auto there picks fast / balanced / strong by the same task rules).
 
-## Profiles
-
-The Profile menu (right of the mode buttons) makes the overlay answer with your own notes
-and persona. `profiles/about-me.md` is shared by every profile; each folder in `profiles/`
-adds its own role, level and answer style. Edit them or drop more `.md` / `.txt` files in;
-see `profiles/README.md`.
-
 ## Permissions macOS will ask for
 
 - Microphone: first time you use an audio mode.
@@ -117,15 +126,6 @@ When started with `start.command`, these appear under the name "Electron".
 - The app: this folder only.
 - Settings and API keys: `~/Library/Application Support/ghost-overlay/config.json`
   (readable only by your user account, stored as plain text).
-
-## Download and run
-
-1. Click the green **Code** button above, then **Download ZIP**, and unzip it. Or clone it:
-   `git clone https://github.com/rbroshanpatel/ghost_overlay.git`
-2. Install [Node.js](https://nodejs.org) if you don't have it.
-3. Open Terminal in the project folder and run `npm install`.
-4. Double-click `start.command` to launch the overlay.
-5. Add your API keys in Settings and set up your profiles (see below).
 
 ## Remove
 
